@@ -1,7 +1,7 @@
 object ConfigForm: TConfigForm
-  Left = 335
+  Left = 492
   Height = 300
-  Top = 140
+  Top = 180
   Width = 477
   ActiveControl = ProfileBox
   Caption = 'Configuration'

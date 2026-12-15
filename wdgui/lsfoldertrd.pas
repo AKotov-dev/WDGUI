@@ -47,6 +47,42 @@ begin
     try
       ExProcess.Executable := 'rclone';
 
+      // Предотвращение ошибки 429 "Too Many Requests" на Koofr
+
+      // rclone --tpslimit 2 --tpslimit-burst 1 --transfers 1 --checkers 1 \
+      // --retries 2 --retries-sleep 5s --low-level-retries 3 \
+      // --contimeout 15s --timeout 60s \
+      // --config ~/.config/wdgui/rclone.conf lsf server:
+
+      ExProcess.Parameters.Add('--tpslimit');
+      ExProcess.Parameters.Add('2');
+
+      ExProcess.Parameters.Add('--tpslimit-burst');
+      ExProcess.Parameters.Add('1');
+
+      ExProcess.Parameters.Add('--transfers');
+      ExProcess.Parameters.Add('1');
+
+      ExProcess.Parameters.Add('--checkers');
+      ExProcess.Parameters.Add('1');
+
+      ExProcess.Parameters.Add('--retries');
+      ExProcess.Parameters.Add('2');
+
+      ExProcess.Parameters.Add('--retries-sleep');
+      ExProcess.Parameters.Add('5s');
+
+      ExProcess.Parameters.Add('--low-level-retries');
+      ExProcess.Parameters.Add('3');
+
+      ExProcess.Parameters.Add('--contimeout');
+      ExProcess.Parameters.Add('15s');
+
+      ExProcess.Parameters.Add('--timeout');
+      ExProcess.Parameters.Add('60s');
+
+      // ---
+
       ExProcess.Parameters.Add('--config');
       ExProcess.Parameters.Add(GetUserDir + '.config/wdgui/rclone.conf');
 

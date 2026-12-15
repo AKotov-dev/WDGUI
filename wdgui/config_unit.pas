@@ -272,7 +272,7 @@ begin
     S.Add('type = webdav');
     S.Add('url = ' + Trim(ServerBox.Text));
 
-    S.Add('vendor = rclone');
+    S.Add('vendor = other');
     S.Add('user = ' + Trim(LoginEdit.Text));
 
     //password

@@ -2,7 +2,7 @@
 name=wdgui
 
 [VERSION]
-version=0.3
+version=0.4
 
 [RELEASE]
 release=0.mrx10
@@ -61,16 +61,21 @@ devtool=Lazarus
 toolversion=4.4
 
 [INFO]
-0=v0.3
-1=+ Improved application startup
-2=+ RPM and DEB packages
-3=
-4=v0.2
-5=+ Saving/Loading/Encryption of profile data (AES-256)
-6=+ RPM and DEB packages
-7=
-8=v0.1
-9=+ Build in Lazarus-4.4
-10=+ Connecting via proxy
-11=+ Koofr cloud storage has been added
-12=+ RPM-packages for Mageia-10, Ubuntu
+0=v0.4
+1=+ [server] vendor = other
+2=+ Improving connectivity (https://github.com/rclone/rclone/issues/10394)
+3=+ RPM and DEB packages
+4=
+5=v0.3
+6=+ Improved application startup
+7=+ RPM and DEB packages
+8=
+9=v0.2
+10=+ Saving/Loading/Encryption of profile data (AES-256)
+11=+ RPM and DEB packages
+12=
+13=v0.1
+14=+ Build in Lazarus-4.4
+15=+ Connecting via proxy
+16=+ Koofr cloud storage has been added
+17=+ RPM-packages for Mageia-10, Ubuntu
