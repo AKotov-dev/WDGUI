@@ -287,7 +287,7 @@ begin
     S.SaveToFile(GetUserDir + '.config/wdgui/rclone.conf');
 
     //Пробуем открыть корень облака
-    MainForm.Caption:=Application.Title + ' (' + ProfileBox.Text + ')';
+    MainForm.Caption := Application.Title + ' (' + ProfileBox.Text + ')';
     MainForm.GroupBox2.Caption := '/';
     MainForm.StartProcess('pkill -x rclone');
     MainForm.StartLS;

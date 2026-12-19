@@ -289,7 +289,9 @@ begin
     //Пробуем открыть корень облака
     MainForm.Caption := Application.Title + ' (' + ProfileBox.Text + ')';
     MainForm.GroupBox2.Caption := '/';
-    MainForm.StartProcess('pkill -x rclone');
+
+    //Убиваем зависшие rclone и ставим каталоги + подкаталоги chmod 700, файлы рекурсивно chmod 600
+    MainForm.StartProcess('pkill -x rclone; chmod -R u=rwX,go= ~/.config/wdgui');
     MainForm.StartLS;
   finally
     S.Free;
