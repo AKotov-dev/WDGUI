@@ -670,17 +670,6 @@ begin
     end
   else
     MainForm.Caption := Application.Title;
-
-  //Проверка установки RClone и наличия первой конфигурации
-{  if CheckRCloneInstalled(version) then
-  begin
-    LogMemo.Append(version);
-    //Если конфигурация создана - читаем корневой каталог на сервере
-    if FileExists(GetUserDir + '.config/wdgui/rclone.conf') then
-      StartLS;
-  end
-  else
-    LogMemo.Append(SRCloneNotFound);}
 end;
 
 //Создать каталог на компьютере
