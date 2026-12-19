@@ -272,7 +272,7 @@ begin
     S.Add('type = webdav');
     S.Add('url = ' + Trim(ServerBox.Text));
 
-    S.Add('vendor = rclone');
+    S.Add('vendor = other');
     S.Add('user = ' + Trim(LoginEdit.Text));
 
     //password
@@ -287,6 +287,7 @@ begin
     S.SaveToFile(GetUserDir + '.config/wdgui/rclone.conf');
 
     //Пробуем открыть корень облака
+    MainForm.Caption:=Application.Title + ' (' + ProfileBox.Text + ')';
     MainForm.GroupBox2.Caption := '/';
     MainForm.StartProcess('pkill -x rclone');
     MainForm.StartLS;

@@ -48,6 +48,12 @@ begin
       ExProcess.Executable := 'rclone';
 
       // Предотвращение ошибки 429 "Too Many Requests" на Koofr
+
+      // rclone --tpslimit 2 --tpslimit-burst 1 --transfers 1 --checkers 1 \
+      // --retries 2 --retries-sleep 5s --low-level-retries 3 \
+      // --contimeout 15s --timeout 60s \
+      // --config ~/.config/wdgui/rclone.conf lsf server:
+
       ExProcess.Parameters.Add('--tpslimit');
       ExProcess.Parameters.Add('2');
 
@@ -74,6 +80,10 @@ begin
 
       ExProcess.Parameters.Add('--timeout');
       ExProcess.Parameters.Add('60s');
+
+      ExProcess.Parameters.Add('--user-agent');
+      ExProcess.Parameters.Add(
+        'Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/131.0.0.0 Safari/537.36');
 
       // ---
 

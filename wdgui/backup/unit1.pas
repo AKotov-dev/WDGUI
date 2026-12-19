@@ -7,7 +7,7 @@ interface
 uses
   Classes, SysUtils, Forms, Controls, Graphics, Dialogs, ExtCtrls, StdCtrls,
   ShellCtrls, Buttons, ComCtrls, IniPropStorage, Types, Process,
-  LCLType, DefaultTranslator, strutils, FileUtil;
+  LCLType, DefaultTranslator, strutils, FileUtil, IniFiles;
 
 type
 
@@ -651,15 +651,25 @@ begin
 end;
 
 procedure TMainForm.FormShow(Sender: TObject);
-var
-  version: string;
 begin
-  Caption := Application.Title;
+  //  Caption := Application.Title;
   IniPropStorage1.Restore;
 
   //Коррекция размеров при масштабировании в Plasma
   Panel3.Height := CopyFromPC.Height + 14;
   Panel4.Height := Panel3.Height;
+
+  //Читаем имя активного профиля
+  if FileExists(GetUserDir + '.config/wdgui/wdgui.conf') then
+    with TIniFile.Create(GetUserDir + '.config/wdgui/wdgui.conf') do
+    try
+      MainForm.Caption := Application.Title + ' (' +
+        ReadString('Settings', 'Profile', 'OTHER') + ')';
+    finally
+      Free;
+    end
+  else
+    MainForm.Caption := Application.Title;
 
   //Проверка установки RClone и наличия первой конфигурации
 {  if CheckRCloneInstalled(version) then
