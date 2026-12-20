@@ -641,13 +641,6 @@ begin
     ForceDirectories(GetUserDir + '.config/wdgui/profiles');
 
   IniPropStorage1.IniFileName := GetUserDir + '.config/wdgui/wdgui.conf';
-
-  //Если конфигурация создана - читаем корневой каталог на сервере
-  if FileExists(GetUserDir + '.config/wdgui/rclone.conf') then
-    StartLS;
-
-  //RClone установлен? Вывести версию...
-  TRCloneCheckThread.Create(False);
 end;
 
 procedure TMainForm.FormShow(Sender: TObject);
@@ -659,17 +652,24 @@ begin
   Panel3.Height := CopyFromPC.Height + 14;
   Panel4.Height := Panel3.Height;
 
-  //Читаем имя активного профиля
-  if FileExists(GetUserDir + '.config/wdgui/wdgui.conf') then
+  //Читаем имя активного профиля и показываем корень сервера
+ // if FileExists(GetUserDir + '.config/wdgui/wdgui.conf') then
     with TIniFile.Create(GetUserDir + '.config/wdgui/wdgui.conf') do
     try
       MainForm.Caption := Application.Title + ' (' +
         ReadString('Settings', 'Profile', 'OTHER') + ')';
+
+      StartLS;
     finally
       Free;
-    end
-  else
+    end;
+
+ { else
     MainForm.Caption := Application.Title;
+ }
+
+  //RClone установлен? Вывести версию...
+  TRCloneCheckThread.Create(False);
 end;
 
 //Создать каталог на компьютере

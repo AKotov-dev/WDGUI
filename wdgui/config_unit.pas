@@ -113,16 +113,16 @@ end;
 //Читаем имя активного профиля
 procedure TConfigForm.ReadActiveProfile;
 begin
-  if FileExists(GetUserDir + '.config/wdgui/wdgui.conf') then
-    with TIniFile.Create(GetUserDir + '.config/wdgui/wdgui.conf') do
-    try
-      ProfileBox.Text := ReadString('Settings', 'Profile', 'OTHER');
-      ReadProfile(ProfileBox.Text);
+  //  if FileExists(GetUserDir + '.config/wdgui/wdgui.conf') then
+  with TIniFile.Create(GetUserDir + '.config/wdgui/wdgui.conf') do
+  try
+    ProfileBox.Text := ReadString('Settings', 'Profile', 'OTHER');
+    ReadProfile(ProfileBox.Text);
 
-      if ProfileBox.Text = 'OTHER' then ServerBox.Enabled := True;
-    finally
-      Free;
-    end;
+    if ProfileBox.Text = 'OTHER' then ServerBox.Enabled := True;
+  finally
+    Free;
+  end;
 end;
 
 function EscapeParamForBash(const S: string): string;
@@ -174,33 +174,31 @@ procedure TConfigForm.ReadProfile(Profile: string);
 var
   password: string;
 begin
+  //Очистка
+  ServerBox.Text := '';
+  LoginEdit.Clear;
+  PasswordEdit.Clear;
+  ProxyEdit.Clear;
+
   //Читаем рабочий профиль в rclone.conf
-  if FileExists(GetUserDir + '.config/wdgui/profiles/' + Profile) then
-    with TIniFile.Create(GetUserDir + '.config/wdgui/profiles/' + Profile) do
-    try
-      ServerBox.Text := Trim(ReadString('server', 'url', ''));
-      LoginEdit.Text := Trim(ReadString('server', 'user', ''));
+  with TIniFile.Create(GetUserDir + '.config/wdgui/profiles/' + Profile) do
+  try
+    ServerBox.Text := Trim(ReadString('server', 'url', ''));
+    LoginEdit.Text := Trim(ReadString('server', 'user', ''));
 
-      //password
-      if RunCommand('rclone', ['reveal', Trim(ReadString('server', 'pass', ''))],
-        password) then
-        PasswordEdit.Text := Trim(password);
+    //password
+    if RunCommand('rclone', ['reveal', Trim(ReadString('server', 'pass', ''))],
+      password) then PasswordEdit.Text := Trim(password);
 
-      //proxy
-      ProxyEdit.Text := Trim(ReadString('server', 'override.http_proxy', ''));
+    //proxy
+    ProxyEdit.Text := Trim(ReadString('server', 'override.http_proxy', ''));
 
-      //Запоминаем несуществующий в списках url для профиля OTHER (для перемотки)
-      if ProfileBox.Text = 'OTHER' then OtherServerURL := ServerBox.Text;
-    finally
-      Free;
-    end
-  else
-  begin
-    ServerBox.Text := '';
-    LoginEdit.Clear;
-    PasswordEdit.Clear;
-    ProxyEdit.Clear;
+    //Запоминаем несуществующий в списках url для профиля OTHER (для перемотки)
+    if ProfileBox.Text = 'OTHER' then OtherServerURL := ServerBox.Text;
+  finally
+    Free;
   end;
+
 end;
 
 //Сохранить
@@ -339,6 +337,8 @@ begin
       EscapedPass + ' -d ' + EscapedFile + ' | tar -xf -');
 
     ReadActiveProfile;
+
+    MainForm.Caption := Application.Title + ' (' + ProfileBox.Text + ')';
   end;
 end;
 
