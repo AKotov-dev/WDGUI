@@ -61,12 +61,6 @@ begin
       ExProcess.Parameters.Add('--tpslimit-burst');
       ExProcess.Parameters.Add('1');
 
-      ExProcess.Parameters.Add('--transfers');
-      ExProcess.Parameters.Add('1');
-
-      ExProcess.Parameters.Add('--checkers');
-      ExProcess.Parameters.Add('1');
-
       ExProcess.Parameters.Add('--retries');
       ExProcess.Parameters.Add('2');
 
@@ -78,9 +72,6 @@ begin
 
       ExProcess.Parameters.Add('--contimeout');
       ExProcess.Parameters.Add('15s');
-
-      ExProcess.Parameters.Add('--timeout');
-      ExProcess.Parameters.Add('60s');
 
       ExProcess.Parameters.Add('--user-agent');
       ExProcess.Parameters.Add(

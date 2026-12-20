@@ -59,9 +59,9 @@
         <IsPartOfProject Value="True"/>
         <UnitName Value="LSFolderTRD"/>
         <IsVisibleTab Value="True"/>
-        <EditorIndex Value="2"/>
-        <TopLine Value="55"/>
-        <CursorPos Y="64"/>
+        <EditorIndex Value="3"/>
+        <TopLine Value="52"/>
+        <CursorPos X="34" Y="62"/>
         <UsageCount Value="101"/>
         <Loaded Value="True"/>
       </Unit2>
@@ -69,9 +69,9 @@
         <Filename Value="s3commandtrd.pas"/>
         <IsPartOfProject Value="True"/>
         <UnitName Value="S3CommandTRD"/>
-        <EditorIndex Value="3"/>
-        <TopLine Value="63"/>
-        <CursorPos Y="104"/>
+        <EditorIndex Value="2"/>
+        <TopLine Value="73"/>
+        <CursorPos X="20"/>
         <UsageCount Value="96"/>
         <Loaded Value="True"/>
       </Unit3>
