@@ -49,7 +49,6 @@
         <HasResources Value="True"/>
         <ResourceBaseClass Value="Form"/>
         <UnitName Value="Unit1"/>
-        <IsVisibleTab Value="True"/>
         <CursorPos X="13"/>
         <UsageCount Value="101"/>
         <Loaded Value="True"/>
@@ -59,8 +58,10 @@
         <Filename Value="lsfoldertrd.pas"/>
         <IsPartOfProject Value="True"/>
         <UnitName Value="LSFolderTRD"/>
+        <IsVisibleTab Value="True"/>
         <EditorIndex Value="2"/>
-        <CursorPos X="19"/>
+        <TopLine Value="55"/>
+        <CursorPos Y="64"/>
         <UsageCount Value="101"/>
         <Loaded Value="True"/>
       </Unit2>
@@ -69,7 +70,8 @@
         <IsPartOfProject Value="True"/>
         <UnitName Value="S3CommandTRD"/>
         <EditorIndex Value="3"/>
-        <CursorPos X="21"/>
+        <TopLine Value="63"/>
+        <CursorPos Y="104"/>
         <UsageCount Value="96"/>
         <Loaded Value="True"/>
       </Unit3>
