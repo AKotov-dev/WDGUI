@@ -43,8 +43,6 @@ type
     procedure ReadDialogsInitDir;
 
   private
-  var
-    OtherServerURL: string;
 
   public
 
@@ -93,6 +91,8 @@ begin
   try
     OpenDialog1.InitialDir := ReadString('Settings', 'OpenDialog', GetUserDir);
     SaveDialog1.InitialDir := ReadString('Settings', 'SaveDialog', GetUserDir);
+
+    showmessage(OpenDialog1.InitialDir);
   finally
     Free;
   end;
@@ -119,7 +119,8 @@ begin
     ProfileBox.Text := ReadString('Settings', 'Profile', 'OTHER');
     ReadProfile(ProfileBox.Text);
 
-    if ProfileBox.Text = 'OTHER' then ServerBox.Enabled := True;
+    if (ProfileBox.Text = 'OTHER') or (ProfileBox.Text = 'InfiniCLOUD') then
+      ServerBox.Enabled := True;
   finally
     Free;
   end;
@@ -193,8 +194,6 @@ begin
     //proxy
     ProxyEdit.Text := Trim(ReadString('server', 'override.http_proxy', ''));
 
-    //Запоминаем несуществующий в списках url для профиля OTHER (для перемотки)
-    if ProfileBox.Text = 'OTHER' then OtherServerURL := ServerBox.Text;
   finally
     Free;
   end;
@@ -337,6 +336,8 @@ begin
       EscapedPass + ' -d ' + EscapedFile + ' | tar -xf -');
 
     ReadActiveProfile;
+
+    MainForm.Caption := Application.Title + ' (' + ProfileBox.Text + ')';
   end;
 end;
 
@@ -366,9 +367,12 @@ begin
   ReadActiveProfile;
 end;
 
-{ https://webdav.yandex.ru
+{
+https://webdav.yandex.ru
 https://webdav.cloud.mail.ru
-https://app.koofr.net/dav/Koofr }
+https://app.koofr.net/dav/Koofr
+https://SERVER.infini-cloud.net/dav
+}
 
 //Выбор-Чтение профиля и предустановка URL сервера
 procedure TConfigForm.ProfileBoxChange(Sender: TObject);
@@ -381,13 +385,7 @@ begin
     'MAIL': ServerBox.ItemIndex := 1;
     'KOOFR': ServerBox.ItemIndex := 2;
     'YANDEX': ServerBox.ItemIndex := 0;
-    'OTHER':
-    begin
-      ServerBox.Text := OtherServerURL;
-      ServerBox.Enabled := True;
-    end;
-    else
-      ServerBox.Text := '';
+    'OTHER', 'InfiniCLOUD': ServerBox.Enabled := True;
   end;
 end;
 

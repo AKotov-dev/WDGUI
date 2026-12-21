@@ -1,7 +1,7 @@
 object ConfigForm: TConfigForm
-  Left = 492
+  Left = 435
   Height = 300
-  Top = 180
+  Top = 142
   Width = 477
   ActiveControl = ProfileBox
   Caption = 'Configuration'
@@ -164,6 +164,7 @@ object ConfigForm: TConfigForm
       'MAIL'
       'KOOFR'
       'YANDEX'
+      'InfiniCLOUD'
       'OTHER'
     )
     ReadOnly = True

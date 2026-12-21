@@ -1,7 +1,7 @@
 object MainForm: TMainForm
-  Left = 330
+  Left = 317
   Height = 694
-  Top = 126
+  Top = 124
   Width = 1005
   ActiveControl = CompDir
   Caption = 'WDGUI'

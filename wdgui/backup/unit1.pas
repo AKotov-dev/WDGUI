@@ -645,7 +645,6 @@ end;
 
 procedure TMainForm.FormShow(Sender: TObject);
 begin
-  //  Caption := Application.Title;
   IniPropStorage1.Restore;
 
   //Коррекция размеров при масштабировании в Plasma
@@ -653,20 +652,15 @@ begin
   Panel4.Height := Panel3.Height;
 
   //Читаем имя активного профиля и показываем корень сервера
- // if FileExists(GetUserDir + '.config/wdgui/wdgui.conf') then
-    with TIniFile.Create(GetUserDir + '.config/wdgui/wdgui.conf') do
-    try
-      MainForm.Caption := Application.Title + ' (' +
-        ReadString('Settings', 'Profile', 'OTHER') + ')';
+  with TIniFile.Create(GetUserDir + '.config/wdgui/wdgui.conf') do
+  try
+    MainForm.Caption := Application.Title + ' (' +
+      ReadString('Settings', 'Profile', 'OTHER') + ')';
 
-      StartLS;
-    finally
-      Free;
-    end;
-
- { else
-    MainForm.Caption := Application.Title;
- }
+    StartLS;
+  finally
+    Free;
+  end;
 
   //RClone установлен? Вывести версию...
   TRCloneCheckThread.Create(False);
