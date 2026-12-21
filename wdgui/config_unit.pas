@@ -240,8 +240,13 @@ var
   S: TStringList;
   password: string;
 begin
-  if (Trim(ServerBox.Text) = '') or (Trim(LoginEdit.Text) = '') or
-    (Trim(PasswordEdit.Text) = '') then
+  //Уборка полей ввода
+  ServerBox.Text := Trim(ServerBox.Text);
+  LoginEdit.Text := Trim(LoginEdit.Text);
+  PasswordEdit.Text := Trim(PasswordEdit.Text);
+  ProxyEdit.Text := Trim(ProxyEdit.Text);
+
+  if (ServerBox.Text = '') or (LoginEdit.Text = '') or (PasswordEdit.Text = '') then
   begin
     MessageDlg(SNoData, mtWarning, [mbOK], 0);
     ModalResult := 0;
@@ -251,7 +256,7 @@ begin
   //Обновить правую панель, если подключение состоялось
   left_panel := False;
 
-  //Пишем активный профиль в ~/.config/wdgui/wdgui.conf
+  //Запоминаем активный профиль в ~/.config/wdgui/wdgui.conf
   with TIniFile.Create(GetUserDir + '.config/wdgui/wdgui.conf') do
   try
     WriteString('Settings', 'Profile', ProfileBox.Text);

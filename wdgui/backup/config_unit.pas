@@ -91,8 +91,6 @@ begin
   try
     OpenDialog1.InitialDir := ReadString('Settings', 'OpenDialog', GetUserDir);
     SaveDialog1.InitialDir := ReadString('Settings', 'SaveDialog', GetUserDir);
-
-    showmessage(OpenDialog1.InitialDir);
   finally
     Free;
   end;
@@ -242,8 +240,13 @@ var
   S: TStringList;
   password: string;
 begin
-  if (Trim(ServerBox.Text) = '') or (Trim(LoginEdit.Text) = '') or
-    (Trim(PasswordEdit.Text) = '') then
+  //Уборка полей ввода
+  ServerBox.Text := Trim(ServerBox.Text);
+  LoginEdit.Text := Trim(LoginEdit.Text);
+  PasswordEdit.Text := Trim(PasswordEdit.Text);
+  ProxyEdit.Text := Trim(ProxyEdit.Text);
+
+  if (ServerBox.Text = '') or (LoginEdit.Text = '') or (PasswordEdit.Text = '') then
   begin
     MessageDlg(SNoData, mtWarning, [mbOK], 0);
     ModalResult := 0;
