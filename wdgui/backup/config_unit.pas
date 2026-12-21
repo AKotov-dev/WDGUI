@@ -256,7 +256,7 @@ begin
   //Обновить правую панель, если подключение состоялось
   left_panel := False;
 
-  //Пишем активный профиль в ~/.config/wdgui/wdgui.conf
+  //Запоминаем активный профиль в ~/.config/wdgui/wdgui.conf
   with TIniFile.Create(GetUserDir + '.config/wdgui/wdgui.conf') do
   try
     WriteString('Settings', 'Profile', ProfileBox.Text);
