@@ -14,7 +14,7 @@ After launching, click the “Gear” button, select a `Profile`, and enter the 
 > [!IMPORTANT]
 > **Data Safety Notice**
 >
-> Storing sensitive or important data on Yandex Disk and Mail.ru Cloud is not recommended. WDGUI supports these services primarily to facilitate data migration to other WebDAV-compatible cloud storage providers.
+> Storing important or sensitive data on Yandex Disk and Mail.ru Cloud is not recommended. WDGUI supports these services primarily to facilitate data migration to other WebDAV-compatible cloud storage providers.
 >
 > **Always keep independent backups of your important data.** WDGUI does not guarantee the reliability or long-term availability of third-party cloud services.
 
