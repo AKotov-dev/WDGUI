@@ -60,7 +60,8 @@
         <UnitName Value="LSFolderTRD"/>
         <IsVisibleTab Value="True"/>
         <EditorIndex Value="3"/>
-        <CursorPos X="20"/>
+        <TopLine Value="46"/>
+        <CursorPos X="34" Y="62"/>
         <UsageCount Value="102"/>
         <Loaded Value="True"/>
       </Unit2>
@@ -69,6 +70,7 @@
         <IsPartOfProject Value="True"/>
         <UnitName Value="S3CommandTRD"/>
         <EditorIndex Value="2"/>
+        <TopLine Value="67"/>
         <CursorPos X="20"/>
         <UsageCount Value="97"/>
         <Loaded Value="True"/>
