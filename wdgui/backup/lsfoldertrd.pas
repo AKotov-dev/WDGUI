@@ -56,10 +56,10 @@ begin
       // --config ~/.config/wdgui/rclone.conf lsf server:
 
       ExProcess.Parameters.Add('--tpslimit');
-      ExProcess.Parameters.Add('2');
+      ExProcess.Parameters.Add('3');
 
       ExProcess.Parameters.Add('--tpslimit-burst');
-      ExProcess.Parameters.Add('1');
+      ExProcess.Parameters.Add('2');
 
       ExProcess.Parameters.Add('--retries');
       ExProcess.Parameters.Add('2');
