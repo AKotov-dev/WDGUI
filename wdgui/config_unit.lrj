@@ -5,7 +5,7 @@
 {"hash":87178980,"name":"tconfigform.passwordedit.hint","sourcebytes":[65,112,112,108,105,99,97,116,105,111,110,32,80,97,115,115,119,111,114,100],"value":"Application Password"},
 {"hash":164219914,"name":"tconfigform.label3.caption","sourcebytes":[83,101,114,118,101,114,58],"value":"Server:"},
 {"hash":91844554,"name":"tconfigform.label4.caption","sourcebytes":[80,114,111,120,121,58],"value":"Proxy:"},
-{"hash":196523337,"name":"tconfigform.proxyedit.hint","sourcebytes":[70,111,114,32,101,120,97,109,112,108,101,58,32,104,116,116,112,58,47,47,49,50,55,46,48,46,48,46,49,58,56,56,56,57],"value":"For example: http://127.0.0.1:8889"},
+{"hash":26025376,"name":"tconfigform.proxyedit.hint","sourcebytes":[70,111,114,32,101,120,97,109,112,108,101,58,10,104,116,116,112,58,47,47,49,50,55,46,48,46,48,46,49,58,56,56,56,57,10,115,111,99,107,115,53,58,47,47,49,50,55,46,48,46,48,46,49,58,49,48,56,48],"value":"For example:\nhttp://127.0.0.1:8889\nsocks5://127.0.0.1:1080"},
 {"hash":157091834,"name":"tconfigform.label5.caption","sourcebytes":[80,114,111,102,105,108,101,58],"value":"Profile:"},
 {"hash":341364,"name":"tconfigform.loadbtn.hint","sourcebytes":[76,111,97,100],"value":"Load"},
 {"hash":366789,"name":"tconfigform.savebtn.hint","sourcebytes":[83,97,118,101],"value":"Save"}

@@ -136,7 +136,7 @@ object ConfigForm: TConfigForm
     AnchorSideRight.Side = asrBottom
     Left = 77
     Height = 37
-    Hint = 'For example: http://127.0.0.1:8889'
+    Hint = 'For example:'#10'http://127.0.0.1:8889'#10'socks5://127.0.0.1:1080'
     Top = 202
     Width = 392
     Anchors = [akTop, akLeft, akRight]

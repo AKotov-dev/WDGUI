@@ -59,8 +59,7 @@
         <IsPartOfProject Value="True"/>
         <UnitName Value="LSFolderTRD"/>
         <EditorIndex Value="3"/>
-        <TopLine Value="46"/>
-        <CursorPos X="34" Y="62"/>
+        <CursorPos X="19"/>
         <UsageCount Value="102"/>
         <Loaded Value="True"/>
       </Unit2>
@@ -80,8 +79,7 @@
         <HasResources Value="True"/>
         <ResourceBaseClass Value="Form"/>
         <EditorIndex Value="1"/>
-        <TopLine Value="269"/>
-        <CursorPos X="33" Y="269"/>
+        <CursorPos X="19"/>
         <UsageCount Value="95"/>
         <Loaded Value="True"/>
         <LoadedDesigner Value="True"/>

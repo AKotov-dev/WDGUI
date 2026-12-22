@@ -270,10 +270,10 @@ begin
     S.Add('[server]');
 
     S.Add('type = webdav');
-    S.Add('url = ' + Trim(ServerBox.Text));
+    S.Add('url = ' + ServerBox.Text);
 
     S.Add('vendor = other');
-    S.Add('user = ' + Trim(LoginEdit.Text));
+    S.Add('user = ' + LoginEdit.Text);
 
     //password
     if RunCommand('rclone', ['obscure', PasswordEdit.Text], password) then
@@ -281,7 +281,7 @@ begin
 
     //proxy
     if ProxyEdit.Text <> '' then
-      S.Add('override.http_proxy = ' + Trim(ProxyEdit.Text));
+      S.Add('override.http_proxy = ' + ProxyEdit.Text);
 
     S.SaveToFile(GetUserDir + '.config/wdgui/profiles/' + ProfileBox.Text);
     S.SaveToFile(GetUserDir + '.config/wdgui/rclone.conf');

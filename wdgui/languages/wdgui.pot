@@ -74,7 +74,10 @@ msgid "Application Password"
 msgstr ""
 
 #: tconfigform.proxyedit.hint
-msgid "For example: http://127.0.0.1:8889"
+msgid ""
+"For example:\n"
+"http://127.0.0.1:8889\n"
+"socks5://127.0.0.1:1080"
 msgstr ""
 
 #: tconfigform.savebtn.hint
